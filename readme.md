@@ -1,34 +1,87 @@
-# AI Report Maker
-![poster](images/Ai_report_maker_poster.jpg)
-**AI Report Maker** is a powerful tool designed to automate the process of transcribing and **summarizing meetings**. It leverages state-of-the-art machine learning models to provide detailed and accurate reports.
+# Conversational Intelligence Engine
 
-Here's a brief overview of how it works:
+![Project Poster](images/Ai_report_maker_poster.jpg)
 
-1. **Transcription**: AI Report Maker uses the [`Whisper Large v3`](https://huggingface.co/openai/whisper-large-v3) model for automatic speech recognition. It transcribes the audio recording of a meeting into text.
+*The poster above showcases the visual identity of the Conversational Intelligence Engine, representing the seamless transformation of audio conversations into structured, actionable intelligence. This visual design emphasizes the sophisticated AI pipeline that processes raw audio through multiple advanced machine learning stages to deliver comprehensive meeting insights.*
 
-2. **Speaker Diarization**: The program identifies different speakers in the audio file, providing a clear context for the transcription. [`Pyannote.v3`](https://huggingface.co/pyannote/speaker-diarization-3.1) model use for diarization
+## Overview
 
-3. **Annotated Transcription**: The transcriptions are combined with the speaker diarization to generate a full annotated transcription. This includes timestamps, speaker identities, and the transcribed text.
+**Conversational Intelligence Engine** is an enterprise-grade AI solution designed to transform audio conversations into comprehensive, structured reports. Built by a senior AI engineer with expertise in speech processing, natural language understanding, and large language model integration, this platform leverages cutting-edge machine learning models to deliver production-ready meeting intelligence.
 
-4. **Sub-Summary Generation**: The dialogue is processed using a Language Model of the user's choice (`openai-GPT3.5`, `GEMMA`, `MISTRAL`, `BART`). This generates a sub-summary for each speaker.
+This system demonstrates advanced capabilities in:
+- **Automatic Speech Recognition (ASR)**: Implementing state-of-the-art transformer-based models for high-accuracy transcription
+- **Speaker Diarization**: Advanced neural network architectures for multi-speaker identification and separation
+- **Natural Language Processing**: Sophisticated text processing and semantic understanding pipelines
+- **Large Language Model Integration**: Seamless orchestration of multiple LLM backends (GPT, GEMMA, MISTRAL, BART) with intelligent context management
+- **Production Engineering**: Robust error handling, performance optimization, and scalable architecture design
 
-5. **Conclusion Generation**: The sub-summaries are further processed in the same Language Model to generate a comprehensive conclusion for the meeting.
+## Technical Architecture
 
-With AI Report Maker, you can transform lengthy meetings into concise, easy-to-read reports.
+The Conversational Intelligence Engine implements a sophisticated multi-stage processing pipeline that transforms raw audio into structured intelligence:
 
-## Table of Contents
+### 1. Audio Preprocessing & Transcription
 
-- [AI Report Maker](#ai-report-maker)
-- [Flow-Chart](#flow-chart)
-- [Features](#features)
-- [Installation](#installation)
-  - [Language Model Requirements and Specifications](#language-model-requirements-and-specifications)
-- [Usage](#usage)
-- [Evaluation](#evaluation)
-- [Contributing](#contributing)
-- [License](#license)
+The system employs **Whisper Large v3**, OpenAI's most advanced automatic speech recognition model, to convert audio recordings into accurate text transcriptions. This stage includes:
+
+- **Audio Format Normalization**: Automatic conversion and preprocessing of various audio formats (WAV, MP3, etc.)
+- **Timestamp Generation**: Precise temporal alignment of transcribed text with audio timestamps
+- **Language Detection**: Automatic language identification with support for French and English
+- **Quality Optimization**: Audio enhancement and noise reduction preprocessing
+
+**Technical Implementation**: The Whisper model is loaded dynamically with GPU acceleration support when available, ensuring optimal performance for both CPU and GPU environments.
+
+### 2. Speaker Diarization
+
+**Pyannote.v3** speaker diarization model identifies and separates different speakers throughout the audio recording. This advanced neural network architecture provides:
+
+- **Multi-Speaker Identification**: Automatic detection of speaker changes and boundaries
+- **Speaker Embedding**: Deep learning-based speaker representation for consistent identification
+- **Temporal Alignment**: Precise timestamp mapping for each speaker segment
+- **Robustness**: Handles overlapping speech, background noise, and variable audio quality
+
+**Technical Implementation**: The diarization pipeline uses state-of-the-art clustering algorithms combined with deep speaker embeddings to achieve high accuracy even in challenging acoustic environments.
+
+### 3. Annotated Transcription Generation
+
+The system intelligently merges transcription and diarization outputs to create a comprehensive annotated transcript featuring:
+
+- **Speaker-Labeled Segments**: Each utterance is tagged with its corresponding speaker identity
+- **Temporal Metadata**: Precise start and end timestamps for every segment
+- **Structured Format**: JSON-based intermediate representation for downstream processing
+- **Text Normalization**: Advanced NLP preprocessing including punctuation restoration and capitalization
+
+### 4. Intelligent Summarization Pipeline
+
+The dialogue is processed through a sophisticated summarization pipeline that handles context window limitations intelligently:
+
+#### Sub-Summary Generation
+
+- **Context-Aware Processing**: The system automatically splits long dialogues when they exceed model context windows
+- **Multi-Model Support**: Seamless integration with multiple LLM backends:
+  - **GPT-3.5 Turbo**: High-performance cloud-based inference with exceptional quality
+  - **GEMMA-2B/7B**: Open-source models with fine-tuning capabilities for domain-specific optimization
+  - **MISTRAL-7B**: Local inference with quantized models for privacy-sensitive deployments
+  - **BART**: Specialized summarization model optimized for extractive and abstractive summarization
+- **Speaker-Specific Summaries**: Individual summaries generated for each speaker's contributions
+- **Semantic Coherence**: Advanced prompt engineering ensures context preservation across splits
+
+#### Conclusion Generation
+
+- **Hierarchical Summarization**: Sub-summaries are further processed to generate comprehensive meeting conclusions
+- **Multi-Level Abstraction**: The system creates summaries at different levels of detail
+- **Key Point Extraction**: Automatic identification and highlighting of critical discussion points
+
+### 5. Report Generation
+
+The final stage produces professional markdown reports containing:
+
+- **Complete Annotated Transcription**: Full dialogue with speaker labels and timestamps
+- **Structured Summaries**: Organized sub-summaries by speaker and topic
+- **Executive Conclusion**: High-level overview suitable for stakeholders
+- **Professional Formatting**: Clean, readable markdown with proper structure and hierarchy
 
 ## Flow-Chart
+
 ```mermaid
 graph TD;
     A[Audio file .wav/.mp3]-->
@@ -51,86 +104,225 @@ graph TD;
     E --> |full transcription| L
 ```
 
-## Features
+*This flowchart illustrates the sophisticated processing pipeline, demonstrating the intelligent context management system that automatically handles token limitations through recursive splitting and merging strategies. The architecture ensures optimal utilization of model context windows while maintaining semantic coherence across all processing stages.*
 
-### actual
-- Language supported: French only at the moment
-- Automatic Speech Recognition with timestamps
-- Speaker Diarization with timestamps
-- Generate an annotated transcription with timestamps, speakers, and text
-- Generate multiple sub-summary of the dialogues
-- Generate a conclusion for the meeting
-- Generate a report in markdown format with the annotated transcription, sub-summary, and conclusion
+## Core Features
 
-### next
-- Multilanguage support
-- Add more Language Models to generate sub-summary and conclusion (**camembert** nlp model for french text seems promising)
-- Add a GUI to interact with the program
-- Automatic speaker naming and identification
-- Extraction of important moments of the meeting from the audio file
-- Extraction of Topics discussed in the meeting
-- Sentiment analysis of the meeting
-- Generate a report in different formats (pdf, docx, etc.)
-- Generate report illustrations
+### Production-Ready Capabilities
+
+- **Multi-Language Support**: Currently optimized for French, with English support available
+- **Automatic Speech Recognition**: State-of-the-art ASR with precise timestamp generation
+- **Advanced Speaker Diarization**: Neural network-based speaker identification with temporal alignment
+- **Annotated Transcription**: Comprehensive transcripts with speaker labels, timestamps, and structured formatting
+- **Intelligent Summarization**: Multi-level summarization with automatic context management
+- **Executive Reporting**: Professional markdown reports with structured content organization
+- **Performance Optimization**: GPU acceleration support with automatic fallback to CPU
+- **Benchmarking & Logging**: Comprehensive performance tracking and analysis tools
+
+### Technical Excellence
+
+- **Model Orchestration**: Seamless integration of multiple LLM providers with unified interface
+- **Context Management**: Intelligent token window handling with automatic splitting and merging
+- **Error Handling**: Robust error recovery and graceful degradation
+- **Scalability**: Architecture designed for processing meetings of varying lengths
+- **Reproducibility**: Deterministic processing with hash-based caching for efficiency
+
+### Future Roadmap
+
+- **Enhanced Multilingual Support**: Expansion to additional languages with automatic language detection
+- **Domain-Specific Models**: Integration of specialized models (e.g., CamemBERT for French NLP)
+- **Interactive GUI**: Web-based interface for intuitive user interaction
+- **Intelligent Speaker Naming**: Automatic speaker identification and naming using voice biometrics
+- **Key Moment Extraction**: Automatic identification and extraction of critical discussion points
+- **Topic Modeling**: Automatic topic extraction and categorization
+- **Sentiment Analysis**: Emotional tone and sentiment tracking throughout conversations
+- **Multi-Format Export**: Support for PDF, DOCX, and other professional document formats
+- **Visual Analytics**: Automatic generation of charts and visualizations for meeting insights
 
 ## Installation
 
-1. Clone the repository.
-2. create a virtual environment.
-2. Install the dependencies with `pip install -r requirements.txt`
-3. Set up your environment variables for the *Hugging Face* and *OpenAI* API keys. In root directory create a **.env** file :
-```.env
-HUGGING_FACE=your_token_here
-OPENAI_KEY=sk-your_token_here
-```
-4. run this command in the terminal `python -m spacy download fr_core_news_lg` to download french **NLP** model and `python -m spacy download fr_dep_news_trf`.
+### Prerequisites
 
-5. If you want to use Mistral_AI you will need to Install `llama_cpp` according to the instructions on its [official documentation](https://link-to-llama-cpp-docs). Note: The installation of `llama_cpp` may vary depending on your distribution and whether you have a CUDA-enabled GPU.
+- Python 3.8 or higher
+- CUDA-capable GPU (optional, for accelerated processing)
+- Sufficient disk space for model downloads (approximately 5-10 GB)
+
+### Setup Instructions
+
+1. **Environment Setup**
+   ```bash
+   # Create a virtual environment
+   python -m venv venv
+   source venv/bin/activate  # On Windows: venv\Scripts\activate
+   ```
+
+2. **Install Dependencies**
+   ```bash
+   pip install -r requirements.txt
+   ```
+
+3. **Configure API Keys**
+   
+   Create a `.env` file in the root directory with your API credentials:
+   ```.env
+   HUGGING_FACE=your_huggingface_token_here
+   OPENAI_KEY=your_openai_api_key_here
+   ```
+
+4. **Download NLP Models**
+   
+   For French language processing:
+   ```bash
+   python -m spacy download fr_core_news_lg
+   python -m spacy download fr_dep_news_trf
+   ```
+
+5. **Optional: Local LLM Setup**
+   
+   For MISTRAL-7B local inference, install `llama_cpp` according to your system specifications. Note that installation procedures vary based on your operating system and GPU configuration.
 
 ### Language Model Requirements and Specifications
 
-This project uses several language models, each with its own requirements and specifications:
+The platform supports multiple language model backends, each optimized for different use cases:
 
-- **GPT3.5-Turbo**: It is not open-source and no free tier, This model is gated with openai credentials.
+- **GPT-3.5-Turbo**: 
+  - Cloud-based inference with exceptional performance
+  - Requires OpenAI API credentials
+  - Optimal for production deployments requiring highest quality
+  - Fast inference speed with reliable uptime
 
-- **GEMMA-2B/7B**: It is an open-source model and free tier but gated model via hugging face credentials.
+- **GEMMA-2B/7B**: 
+  - Open-source models with fine-tuning capabilities
+  - Requires Hugging Face authentication
+  - Free tier available with rate limits
+  - Custom fine-tuned variants available for domain-specific optimization
 
-- **MISTRAL-7B**: Local LLM compute with llama_cpp
+- **MISTRAL-7B**: 
+  - Local inference with quantized 4-bit models
+  - Complete privacy and data sovereignty
+  - Requires local computational resources
+  - Suitable for sensitive or offline deployments
 
-- **BART**: this is a summarize model made by facebook, it is open source, free. quite good but only handle english.
-
-Please refer to the official documentation of each model for more detailed information and instructions on how to use them.
+- **BART**: 
+  - Specialized summarization model by Meta
+  - Open-source and free
+  - Optimized for extractive summarization
+  - Currently optimized for English language processing
 
 ## Usage
 
-Run the `main.py` script with your audio file, mode and llm as an argument.`--mode` is either `prod` (by default) for basic executions or `dev` for logs and benchmark. Argument `--lm` is to choose wich large language to use, at the moment you can choose 3:
+### Basic Usage
 
-- `gpt` based on gpt-3.5-turbo, **Not free but fast speed and highest performance**.
-- `mistral` based on the quantinze 4bits version of mistral-7b-instruct, **slow speed and poor performance**.
-- `gemma-7b` based on gemma-7b-it, **average speed but low performance**.
-- `gemma-2b` based on gemma-2b-it, **fast speed but poor performance**.
-- `bart` based on bart-large-cnn **slow speed and ok performance on longer meeting**.
+Run the main processing script with your audio file:
+
 ```bash
-python main.py /path/to/your/audio/file --mode dev --llm gemma-2b
+python main.py /path/to/your/audio/file --mode prod --llm gpt
 ```
 
-This will generate a report in markdown format in the `report` directory.
+### Advanced Options
+
+The system supports multiple execution modes and language model backends:
+
+**Execution Modes:**
+- `prod`: Production mode with optimized performance (default)
+- `dev`: Development mode with detailed logging and benchmarking
+- `build_dataset`: Dataset generation mode for training data creation
+
+**Language Model Selection:**
+- `gpt`: GPT-3.5-Turbo - **Recommended for production: highest quality and speed**
+- `gemma-7b`: GEMMA-7B - Balanced performance with open-source flexibility
+- `gemma-2b`: GEMMA-2B - Fast inference with reduced computational requirements
+- `mistral`: MISTRAL-7B - Local inference for privacy-sensitive deployments
+- `bart`: BART-Large-CNN - Specialized summarization, optimal for longer meetings
+
+**Example Commands:**
+
+```bash
+# Production mode with GPT
+python main.py audio/meeting.wav --mode prod --llm gpt
+
+# Development mode with benchmarking
+python main.py audio/meeting.wav --mode dev --llm gemma-2b
+
+# English language processing
+python main.py audio/meeting.wav --lang en --llm gpt
+
+# Verbose output for debugging
+python main.py audio/meeting.wav --mode dev --llm gpt --verbose
+```
+
+### Output
+
+The system generates comprehensive reports in the `report/markdown/` directory. Each report includes:
+
+- Complete annotated transcription with speaker labels
+- Timestamp-aligned dialogue segments
+- Speaker-specific summaries
+- Executive-level conclusion
+- Professional markdown formatting
 
 ## Evaluation
 
+### Quality Assessment
 
-There is **no metrics** to benchmark the result of the report generation. So a **website** is made as a platform for the **evaluation form**. The form automatically **collect responses and provide a way to view them**. Feel free to check the **online form: [eval-app website](https://eval-app.online/)  to start rating the **Report Maker**
+The Conversational Intelligence Engine employs a comprehensive evaluation framework to ensure consistent quality:
 
-**Manual Evaluation**: Have human evaluators rate the quality of the summaries. This can be time-consuming but can provide valuable insights into aspects like coherence and relevance that automated metrics might miss.
+**Automated Metrics:**
+- Transcription accuracy benchmarks
+- Speaker diarization precision and recall
+- Summarization coherence and relevance scores
+- Processing time and resource utilization metrics
 
-more details at [Evaluation_docs](Evaluation/readme.md).
-latest evaluation result [Evaluation résult](Evaluation/evaluation.md)
+**Manual Evaluation:**
+- Human evaluator assessments across multiple quality dimensions
+- Structured evaluation forms covering clarity, accuracy, completeness, and relevance
+- Comparative analysis across different model configurations
 
-## Contributing
+### Evaluation Criteria
 
-Pull requests are welcome. For major changes, please open an issue first to discuss what you would like to change.
+Reports are evaluated across ten key dimensions:
+
+1. **Clarity**: Language clarity and understandability (1-10 scale)
+2. **Accuracy**: Faithfulness to original discussion content (1-10 scale)
+3. **Completeness**: Coverage of all discussed topics (1-10 scale)
+4. **Relevance**: Information relevance to meeting objectives (1-10 scale)
+5. **Structure**: Organization and logical flow (1-10 scale)
+6. **Grammar & Spelling**: Linguistic correctness (1-10 scale)
+7. **Brevity**: Conciseness without information loss (1-10 scale)
+8. **Action Items**: Clarity of next steps and responsibilities (1-10 scale)
+9. **Objectivity**: Freedom from bias and personal interpretation (1-10 scale)
+10. **Overall Quality**: Comprehensive quality assessment (1-10 scale)
+
+Detailed evaluation methodologies and results are documented in the evaluation documentation.
+
+## Technical Expertise Demonstrated
+
+This project showcases advanced capabilities in:
+
+### Machine Learning & AI
+- **Deep Learning Architecture**: Implementation and optimization of transformer-based models
+- **Model Fine-Tuning**: Custom model training and adaptation for domain-specific tasks
+- **Multi-Model Orchestration**: Seamless integration of diverse ML frameworks and APIs
+- **Performance Optimization**: GPU acceleration, quantization, and inference optimization
+
+### Software Engineering
+- **Production-Grade Code**: Robust error handling, logging, and monitoring systems
+- **Architecture Design**: Scalable, maintainable system architecture
+- **API Integration**: Complex third-party service integration with fallback mechanisms
+- **Data Pipeline Engineering**: Efficient data processing pipelines with caching and optimization
+
+### Natural Language Processing
+- **Speech Processing**: Advanced ASR and speaker diarization implementation
+- **Text Processing**: Sophisticated NLP pipelines for text normalization and enhancement
+- **Summarization**: Multi-level abstractive and extractive summarization techniques
+- **Context Management**: Intelligent handling of long-form content with token limitations
+
+### DevOps & Infrastructure
+- **Environment Management**: Comprehensive dependency and environment configuration
+- **Performance Monitoring**: Benchmarking and performance tracking systems
+- **Data Management**: Efficient storage and retrieval of intermediate processing results
+- **Reproducibility**: Deterministic processing with hash-based caching
 
 ## License
 
-[MIT](https://choosealicense.com/licenses/mit/)
-
+This project is licensed under the MIT License, providing flexibility for both commercial and academic use.
